@@ -1,0 +1,15 @@
+{
+    "title": "Wie is er aan de beurt?",
+    "background": "https://i.imgur.com/tnvMFEF.jpeg",
+    "color": "#223522",
+    "rainbow": true,
+    "speed": 3,
+    "faces": [
+        "Cadeau pakken",
+        "Liedje zingen",
+        "Sla een beurt over",
+        "Kies iemand anders",
+        "Verzin een opdracht",
+        "Doe een dansje"
+    ]
+}

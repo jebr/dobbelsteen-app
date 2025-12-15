@@ -1,0 +1,385 @@
+:root {
+    --cube-size: 200px;
+    --cube-color: #223522;
+    --text-color: white;
+    --font-main: 'Poppins', sans-serif;
+    --transition-speed: 3s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background-color: #1a1a1a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background-image 0.5s ease;
+    /* NIEUW: Voorkom tekst selectie en zoomen bij dubbelklik */
+    user-select: none;          /* Tekst niet selecteerbaar */
+    touch-action: manipulation; /* Voorkomt dubbel-tik zoom op mobiel */
+    -webkit-tap-highlight-color: transparent; /* Geen blauw vlakje bij tikken */
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    /* Zorg dat de body ALTIJD het hele scherm vult, ook als er weinig content is */
+    min-height: 100vh; 
+    overflow: hidden; 
+    
+    font-family: var(--font-main);
+    background-color: #1a1a1a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background-image 0.5s ease;
+
+    /* --- DE MOBILE FIXES --- */
+    
+    /* DIT IS DE BELANGRIJKSTE NIEUWE REGEL: */
+    cursor: pointer; /* Maakt de achtergrond klikbaar op iOS */
+
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#main-title {
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    margin-bottom: 50px;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.instruction {
+    margin-top: 60px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+.icon-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s;
+    z-index: 100;
+}
+.icon-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }
+
+/* ... (De rest van de CSS hierboven blijft hetzelfde) ... */
+
+/* 3D SCENE */
+.scene {
+    width: var(--cube-size);
+    height: var(--cube-size);
+    perspective: 800px;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    /* NIEUW: Startpositie op zijn punt (X iets kantelen, Y draaien) */
+    transform: translateZ(-100px) rotateX(-35deg) rotateY(45deg);
+    transition: transform var(--transition-speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+}
+
+.cube__face {
+    position: absolute;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    background: var(--cube-color);
+    /* NIEUW: Realisme effecten */
+    /* 1. Dikke rand in dezelfde kleur om naden te verbergen */
+    border: 4px solid var(--cube-color); 
+    /* 2. Afgeronde hoeken */
+    border-radius: 30px;
+    /* 3. Inset schaduw voor een 'gegoten' plastic look */
+    box-shadow: inset 0 0 45px rgba(0,0,0,0.25), 0 0 10px rgba(0,0,0,0.1);
+    
+    color: var(--text-color);
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    user-select: none;
+    backface-visibility: visible; 
+    /* Zorgt dat de dikke border niet buiten de 'box' valt */
+    box-sizing: border-box; 
+}
+
+/* Rainbow Mode - AANGEPAST: Border-color moet ook mee veranderen */
+.cube.rainbow .cube__face--front  { background: #FF5252; border-color: #FF5252; }
+.cube.rainbow .cube__face--back   { background: #E040FB; border-color: #E040FB; }
+.cube.rainbow .cube__face--right  { background: #448AFF; border-color: #448AFF; }
+.cube.rainbow .cube__face--left   { background: #69F0AE; border-color: #69F0AE; color: #333; }
+.cube.rainbow .cube__face--top    { background: #FFD740; border-color: #FFD740; color: #333; }
+.cube.rainbow .cube__face--bottom { background: #FF6E40; border-color: #FF6E40; }
+
+
+/* STANDAARD 3D ORIENTATIE (Geen rare hacks meer) */
+.cube__face--front  { transform: rotateY(  0deg) translateZ(100px); }
+.cube__face--right  { transform: rotateY( 90deg) translateZ(100px); }
+.cube__face--back   { transform: rotateY(180deg) translateZ(100px); }
+.cube__face--left   { transform: rotateY(-90deg) translateZ(100px); }
+.cube__face--top    { transform: rotateX( 90deg) translateZ(100px); }
+.cube__face--bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+/* DE MASSIEVE KERN */
+.cube__inner {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    transform-style: preserve-3d;
+    pointer-events: none; /* Zorgt dat je er niet per ongeluk op klikt */
+}
+
+/* We maken 3 vlakken (X, Y en Z as) met pseudo-elementen */
+.cube__inner, 
+.cube__inner::before, 
+.cube__inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--cube-color); /* Zelfde kleur als buitenkant */
+    /* We maken ze iets kleiner (scale 0.98) om flikkeren (z-fighting) te voorkomen */
+    transform: scale(0.98); 
+}
+
+/* Vlak 2: Kwarts slag gedraaid */
+.cube__inner::before {
+    transform: rotateY(90deg) scale(0.98);
+}
+
+/* Vlak 3: Plat gelegd */
+.cube__inner::after {
+    transform: rotateX(90deg) scale(0.98);
+}
+
+/* Fix voor Rainbow Mode: 
+   Als de vlakken allemaal een andere kleur hebben, maken we de binnenkant
+   donker. Dit ziet eruit als schaduw in de naden en oogt heel natuurlijk. */
+.cube.rainbow .cube__inner,
+.cube.rainbow .cube__inner::before,
+.cube.rainbow .cube__inner::after {
+    background: #1a1a1a; 
+}
+
+/* OPTIONELE VERBETERING: Verberg de achterkant van de tekstvlakken */
+/* Zoek je bestaande .cube__face regel op en verander backface-visibility */
+.cube__face {
+    /* ... je bestaande regels ... */
+    
+    /* Verander visible naar hidden. 
+       Omdat we nu een kern hebben, hoeven we de achterkant niet meer te zien. 
+       Dit oogt veel strakker. */
+    backface-visibility: hidden; 
+}
+
+/* MODAL STYLES */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center;
+    z-index: 200; backdrop-filter: blur(5px);
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: rgba(25, 25, 25, 0.9); padding: 30px; border-radius: 15px;
+    width: 90%; max-width: 500px; color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.modal h2 { margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px;}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #aaa; }
+.form-group input[type="text"] {
+    width: 100%; padding: 10px; border-radius: 5px; border: none; background: #333; color: white;
+}
+.form-group input[type="range"] { width: 100%; cursor: pointer; }
+
+.grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.checkbox-wrapper { display: flex; align-items: center; gap: 10px; cursor: pointer;}
+
+.close { float: right; font-size: 28px; cursor: pointer; }
+.primary-btn {
+    width: 100%; padding: 12px; background: #448AFF; border: none; border-radius: 5px; 
+    color: white; font-weight: bold; cursor: pointer; margin-top: 10px;
+}
+.primary-btn:hover { background: #2979FF; }
+.text-btn { background: none; border: none; color: #aaa; text-decoration: underline; cursor: pointer; margin-top: 15px; font-size: 0.8rem; }
+
+/* ANIMATIE STATUS KLASSEN */
+
+/* Zorgt dat de scene soepel in- en uitzoomt als we dat willen */
+.scene {
+    transition: transform 1s ease-in-out;
+}
+
+/* De 'Close-up' animatie class */
+.scene.zoom-effect {
+    transform: scale(1.5); /* 50% groter tijdens het rollen */
+}
+
+/* Voor de Stuiterbal en Opwindauto moeten we zorgen dat de transitie
+   van de kubus de instructies van Javascript goed opvolgt */
+.cube {
+    /* We halen de hardcoded transition hier weg, want die 
+       gaan we nu dynamisch regelen in Javascript! */
+    transition: transform var(--transition-speed); 
+}
+
+/* Bestaande zoom (voor de Close-up) */
+.scene.zoom-effect {
+    transform: scale(1.5);
+}
+
+/* NIEUW: De Draaikolk (wordt klein) */
+.scene.shrink-effect {
+    transform: scale(0.2); /* Krimpt tot 20% van de grootte */
+}
+
+/* HELP TOOLTIPS STYLING */
+
+.label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.help-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.help-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    /* Zorg dat knopje niet krimpt als ruimte krap is */
+    flex-shrink: 0; 
+}
+
+.help-btn:hover {
+    background: rgba(68, 138, 255, 0.8);
+}
+
+/* De tooltip zelf (verborgen tekst) */
+.help-tooltip {
+    display: none;
+    position: absolute;
+    
+    /* NIEUWE POSITIE: Rechts van het knopje */
+    top: 50%;              /* Verticaal in het midden van het vraagteken */
+    left: 30px;            /* 20px (breedte knop) + 10px afstand */
+    transform: translateY(-50%); /* Zorgt voor perfecte verticale centrering */
+    
+    width: 220px;
+    background: #222;
+    color: #eee;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border: 1px solid #444;
+    z-index: 300;
+    line-height: 1.4;
+    text-align: left; /* Tekst leest fijner links uitgelijnd in een smal blokje */
+}
+
+/* Het pijltje (wijst nu naar LINKS) */
+.help-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -12px; /* Schuif hem links buiten de tooltip */
+    margin-top: -6px; /* Centreren */
+    
+    border-width: 6px;
+    border-style: solid;
+    
+    /* De kleur zit nu aan de RECHTER kant van de border (dus wijst naar links) */
+    border-color: transparent #222 transparent transparent;
+}
+
+.help-tooltip.show {
+    display: block;
+    animation: fadeInRight 0.2s ease-out;
+}
+
+.close-tooltip {
+    display: block;
+    text-align: right;
+    color: #aaa;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    margin-top: -5px;
+}
+.close-tooltip:hover { color: white; }
+
+/* Nieuwe animatie: schuift van links naar rechts binnen */
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateY(-50%) translateX(-10px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* VERSIE & AUTEUR INFO */
+.version-tag {
+    position: fixed;      /* Blijft altijd in de hoek staan */
+    bottom: 15px;         /* Afstand van onder */
+    right: 20px;          /* Afstand van rechts */
+    
+    font-size: 0.75rem;   /* Lekker klein */
+    color: rgba(255, 255, 255, 0.3); /* Wit, maar 70% doorzichtig (heel subtiel) */
+    
+    z-index: 50;          /* Boven de achtergrond, onder het menu */
+    
+    /* BELANGRIJK: Zorgt dat je dwars door de tekst heen kunt klikken 
+       om de dobbelsteen te rollen. De tekst blokkeert je vinger niet. */
+    pointer-events: none; 
+    
+    user-select: none;    /* Niet selecteerbaar */
+}

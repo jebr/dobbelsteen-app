@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  party_dice:
+    # Bouw de image op basis van de Dockerfile in deze map
+    build: . 
+    container_name: party_dice
+    restart: unless-stopped
+    
+    # Koppel poort 8080 van je pc aan poort 80 van de container
+    # Je kunt 8080 veranderen naar elke poort die je wilt
+    ports:
+      - "8080:80"
+    
+    # (Optioneel) Als je de config wilt aanpassen zonder te herbouwen,
+    # kun je deze regel 'uncommenten' (het hekje weghalen).
+    volumes:
+      - ./config.json:/usr/share/nginx/html/config.json

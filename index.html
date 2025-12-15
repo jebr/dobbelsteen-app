@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magische Dobbelsteen</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+</head>
+<body>
+
+    <button id="settings-btn" class="icon-btn">⚙️</button>
+
+    <h1 id="main-title">Wie mag het cadeau openen?</h1>
+
+    <div class="scene">
+        <div class="cube" id="cube">
+            <div class="cube__inner"></div>
+            <div class="cube__face cube__face--front">1</div>
+            <div class="cube__face cube__face--back">2</div>
+            <div class="cube__face cube__face--right">3</div>
+            <div class="cube__face cube__face--left">4</div>
+            <div class="cube__face cube__face--top">5</div>
+            <div class="cube__face cube__face--bottom">6</div>
+        </div>
+    </div>
+
+<div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-btn" class="close">&times;</span>
+            <h2>Instellingen</h2>
+            
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Titel Pagina</label>
+                    <div class="help-wrapper">
+                        <span class="help-btn">?</span>
+                        <div class="help-tooltip">
+                            De grote tekst die boven de dobbelsteen staat.
+                        </div>
+                    </div>
+                </div>
+                <input type="text" id="input-title">
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Achtergrond URL</label>
+                    <div class="help-wrapper">
+                        <span class="help-btn">?</span>
+                        <div class="help-tooltip">
+                            Plak hier een link naar een afbeelding (bijv. van Imgur of Unsplash) om de achtergrond te veranderen. Laat leeg voor standaard grijs.
+                        </div>
+                    </div>
+                </div>
+                <input type="text" id="input-bg" placeholder="https://...">
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Teksten op vlakken (1-6)</label>
+                    <div class="help-wrapper">
+                        <span class="help-btn">?</span>
+                        <div class="help-tooltip">
+                            Vul hier de teksten of opdrachten in die op de 6 kanten van de dobbelsteen moeten komen.
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-inputs">
+                    <input type="text" class="face-input">
+                    <input type="text" class="face-input">
+                    <input type="text" class="face-input">
+                    <input type="text" class="face-input">
+                    <input type="text" class="face-input">
+                    <input type="text" class="face-input">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div>
+                    <div class="label-row">
+                        <label>Kleur</label>
+                        <div class="help-wrapper">
+                            <span class="help-btn">?</span>
+                            <div class="help-tooltip">
+                                De basiskleur van de dobbelsteen. Werkt alleen als Rainbow Mode uit staat.
+                            </div>
+                        </div>
+                    </div>
+                    <input type="color" id="input-color">
+                </div>
+                <div class="checkbox-wrapper">
+                    <label for="input-rainbow">Rainbow Mode 🌈</label>
+                    <div class="help-wrapper">
+                        <span class="help-btn">?</span>
+                        <div class="help-tooltip">
+                            Maakt elk vlak van de dobbelsteen een andere felle kleur. Feestelijk!
+                        </div>
+                    </div>
+                    <input type="checkbox" id="input-rainbow">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Animatieduur: <span id="speed-val">3</span>s</label>
+                    <div class="help-wrapper">
+                        <span class="help-btn">?</span>
+                        <div class="help-tooltip">
+                            Hoe lang het duurt voordat de dobbelsteen stil ligt. Een hoger getal zorgt voor meer spanning.
+                        </div>
+                    </div>
+                </div>
+                <input type="range" id="input-speed" min="0.5" max="8" step="0.5">
+            </div>
+
+            <button id="save-btn" class="primary-btn">Opslaan & Sluiten</button>
+            <button id="reset-btn" class="text-btn">Reset naar standaard</button>
+        </div>
+    </div>
+
+    <div class="version-tag">v5.1 | Jeroen Brauns</div>
+
+    <script src="script.js?v=5"></script>
+</body>
+</html>
