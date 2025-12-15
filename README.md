@@ -4,6 +4,7 @@ Een interactieve, web-based 3D dobbelsteen applicatie. Volledig aanpasbaar en ge
 
 ![Versie](https://img.shields.io/badge/version-v5.1-blue.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-green.svg)
+[![Docker Hub](https://img.shields.io/badge/Docker-Image-0db7ed?logo=docker&logoColor=white)](https://hub.docker.com/r/o0jbs0o/dobbelsteen-app)
 
 ## ✨ Features
 
