@@ -163,7 +163,7 @@ chmod +x deploy.sh
 ./deploy.sh
 ```
 3. Update op de Server 
-Nadat de push is voltooid, ga je naar je server en draai je het update-script om de nieuwe, veilige versie live te zetten:Bash./container-update.py party_dice
+Nadat de push is voltooid, update de server om de nieuwe versie live te zetten.
 
 ### Samenvatting van de poorten
 | Locatie| Poort| 
