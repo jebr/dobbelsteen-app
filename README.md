@@ -102,3 +102,72 @@ docker-compose up -d
 
 ## 📝 Auteur
 Gemaakt door Jeroen Brauns.
+
+## 🚀 Deployment Guide: Party Dice App
+Dit document beschrijft hoe je de Party Dice Web App bouwt als een veilige "non-root" container en deze publiceert naar Docker Hub.
+
+1. Handmatig Build & Push procesGebruik de volgende commando's in de terminal om je image te updaten. We taggen het image direct als een specifieke versie én als latest.
+
+- Stap 1: Bouwen (Build)Vervang `v5.1` door de gewenste versie. Door twee keer `-t` te gebruiken, koppelt Docker beide namen aan dezelfde build.
+
+```bash
+docker build -t o0jbs0o/dobbelsteen-app:v5.1 -t o0jbs0o/dobbelsteen-app:latest .
+```
+- Stap 2: Inloggen (Login)Alleen nodig als je nog niet bent ingelogd:
+
+```bash
+docker login
+```
+- Stap 3: Publiceren (Push)Stuur beide tags naar Docker Hub:
+
+```bash
+docker push o0jbs0o/dobbelsteen-app:v5.1
+docker push o0jbs0o/dobbelsteen-app:latest
+```
+
+2. Geautomatiseerde Deployment (`deploy.sh`)Om fouten te voorkomen en tijd te besparen, kun je onderstaand script gebruiken.
+
+Het script maken:
+
+2.1 Maak een bestand: `nano deploy.sh`
+2.2 Plak de volgende code erin:
+
+```bash
+#!/bin/bash
+
+# Variabelen
+IMAGE_NAME="o0jbs0o/dobbelsteen-app"
+VERSION="v5.1" # Pas dit aan bij een nieuwe release
+
+echo "--- 🛠️  Bouwen van image $VERSION en latest... ---"
+docker build -t $IMAGE_NAME:$VERSION -t $IMAGE_NAME:latest .
+
+echo "--- 🔑 Inloggen bij Docker Hub... ---"
+docker login
+
+echo "--- ⬆️  Pushen naar de registry... ---"
+docker push $IMAGE_NAME:$VERSION
+docker push $IMAGE_NAME:latest
+
+echo "--- ✅ Klaar! Je kunt nu op de server './container-update.py party_dice' draaien. ---"
+```
+
+2.3 Maak het script uitvoerbaar:
+
+```bash
+chmod +x deploy.sh
+```
+2.4 Vanaf nu hoef je alleen nog maar dit te doen na een codewijziging:
+
+```bash
+./deploy.sh
+```
+3. Update op de Server 
+Nadat de push is voltooid, ga je naar je server en draai je het update-script om de nieuwe, veilige versie live te zetten:Bash./container-update.py party_dice
+
+### Samenvatting van de poorten
+| Locatie| Poort| 
+|---|---|
+| Binnen de container | 8080 (Non-root standaard) |
+| In Docker Compose | 80:8080 (Buiten:Binnen) |
+| In Nginx Proxy Manager | Forward naar poort 8080 |

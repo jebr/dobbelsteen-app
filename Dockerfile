@@ -1,18 +1,16 @@
-# We gebruiken de ultra-lichtgewicht Nginx Alpine image
-FROM nginx:alpine
+# We gebruiken de officiële unprivileged variant (draait standaard als UID 101)
+FROM nginxinc/nginx-unprivileged:alpine
 
-# We voegen wat metadata toe
+# Metadata (altijd goed voor de administratie)
 LABEL maintainer="o0jbs0o"
-LABEL description="Magische Dobbelsteen Web App"
+LABEL description="Magische Dobbelsteen Web App - Non-Root Edition"
 
-# Verwijder de standaard Nginx 'Welcome' pagina
-RUN rm -rf /usr/share/nginx/html/*
+# Kopieer bestanden en zet direct de juiste eigenaar (nginx gebruiker in de container)
+COPY --chown=nginx:nginx index.html style.css script.js config.json favicon.png /usr/share/nginx/html/
 
-# Kopieer onze applicatie bestanden naar de webfolder van de container
-COPY index.html style.css script.js config.json favicon.png /usr/share/nginx/html/
+# Unprivileged Nginx luistert standaard op 8080 in plaats van 80
+EXPOSE 8080
 
-# De container luistert op poort 80 (standaard http)
-EXPOSE 80
-
-# Start Nginx en zorg dat het op de voorgrond blijft draaien
+# Geen speciaal CMD nodig, de base image heeft dit al goed staan.
+# Maar als je het expliciet wilt houden:
 CMD ["nginx", "-g", "daemon off;"]
